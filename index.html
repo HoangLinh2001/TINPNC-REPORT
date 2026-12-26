@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d6ce0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Báo Cáo KT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
+  <title>Báo Cáo Kỹ Thuật</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#1d6ce0',
+              dark: '#1557b8',
+              light: '#e8f1fd',
+            },
+            surface: '#f1f5f9',
+          },
+          boxShadow: {
+            card: '0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04)',
+            btn: '0 4px 12px rgba(29, 108, 224, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Prevent iOS/Android auto-zoom on input focus */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    /* Custom sleek select arrow */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      padding-right: 36px !important;
+    }
+
+    .tab-content {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-enter {
+      animation: slideUpToast 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideUpToast {
+      from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .spin-once {
+      animation: spin360 0.45s ease-in-out;
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .pill-active {
+      background-color: #1d6ce0 !important;
+      color: #ffffff !important;
+      border-color: #1d6ce0 !important;
+      box-shadow: 0 2px 6px rgba(29, 108, 224, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface pb-10">
+
+  <!-- Main Mobile Container -->
+  <div class="w-full max-w-md mx-auto px-3 pt-3 sm:pt-5">
+
+    <!-- 1. HEADER CARD -->
+    <header class="bg-white rounded-2xl shadow-card p-3 flex items-center justify-between mb-3 border border-slate-100">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-brand flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-lg font-extrabold text-slate-900 tracking-tight leading-tight truncate">Báo Cáo Kỹ Thuật</h1>
+          <p class="text-[11px] font-medium text-slate-400 leading-tight mt-0.5">Hỗ trợ KTV Bảo trì &amp; Triển khai</p>
+        </div>
+      </div>
+
+      <button
+        id="btnResetForm"
+        type="button"
+        title="Làm mới form"
+        class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition flex items-center justify-center text-slate-600 shrink-0"
+      >
+        <svg id="iconReset" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+          <path d="M16 16h5v5"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- PWA INSTALL BANNER (Android / Chromium) -->
+    <div id="pwaInstallBanner" class="hidden bg-brand-light border border-brand/20 rounded-2xl p-3 mb-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <p class="text-xs font-bold text-brand truncate">Cài đặt App Báo Cáo KT</p>
+        <p class="text-[11px] text-slate-600 leading-tight">Chạy toàn màn hình &amp; offline trên Android</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnInstallPwa" type="button" class="px-3 py-1.5 rounded-xl bg-brand text-white text-xs font-bold active:scale-95 transition">
+          Cài đặt
+        </button>
+        <button id="btnDismissPwa" type="button" class="px-2 py-1.5 rounded-xl text-slate-500 hover:bg-white/70 text-xs font-semibold">
+          Ẩn
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. SEGMENTED CONTROL TABS -->
+    <nav class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-3" role="tablist">
+      <button
+        type="button"
+        data-tab="baotri"
+        class="tab-btn py-2 px-2 rounded-xl text-sm font-bold transition-all bg-white text-brand shadow-sm"
+      >
+        Bảo trì
+      </button>
+      <button
+        type="button"
+        data-tab="trienkhai"
+        class="tab-btn py-2 px-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+      >
+        Triển khai
+      </button>
+    </nav>
+
+    <!-- TAB 1: BẢO TRÌ -->
+    <main id="tab-baotri" class="tab-content bg-white rounded-2xl shadow-card p-4 border border-slate-100 space-y-4">
+
+      <!-- Liên hệ KHG -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="lienHeKHG" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+            Liên hệ KHG
+          </label>
+          <button
+            type="button"
+            id="btnPasteContact"
+            class="text-[10px] font-semibold italic text-brand hover:underline active:opacity-70"
+          >
+            (chạm để dán)
+          </button>
+        </div>
+        <input
+          id="lienHeKHG"
+          type="text"
+          inputmode="text"
+          placeholder="Nhập hoặc dán thông tin liên hệ..."
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand focus:bg-white transition"
+        />
+      </div>
+
+      <!-- MÔ HÌNH -->
+      <div>
+        <label for="moHinh" class="block text-[11px] font-bold uppercase tracking-wide text-brand mb-1.5">
+          Mô hình
+        </label>
+        <select
+          id="moHinh"
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+        >
+          <option value="Căn hộ">Căn hộ</option>
+          <option value="Nhà phố / Nhiều tầng">Nhà phố / Nhiều tầng</option>
+          <option value="Văn phòng / Cửa hàng">Văn phòng / Cửa hàng</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <!-- Mô hình thiết bị & Tổng thiết bị SD -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="moHinhThietBi" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Mô hình thiết bị
+          </label>
+          <select
+            id="moHinhThietBi"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+          >
+            <option value="AX3000CV+ONT">AX3000CV+ONT</option>
+            <option value="AX3000HV2">AX3000HV2</option>
+            <option value="MIKROTIK+AP AX3000CV2">MIKROTIK+AP AX3000CV2</option>
+            <option value="MIKROTIK+UNIFI">MIKROTIK+UNIFI</option>
+            <option value="MIKROTIK+ARUBA">MIKROTIK+ARUBA</option>
+            <option value="Khác">Khác (tự nhập...)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tongThietBiSD" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Tổng thiết bị SD
+          </label>
+          <select
+            id="tongThietBiSD"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+          >
+            <option value="Dưới 5 thiết bị">Dưới 5 thiết bị</option>
+            <option value="Từ 5 - 10 thiết bị">Từ 5 - 10 thiết bị</option>
+            <option value="Từ 10 - 15 thiết bị">Từ 10 - 15 thiết bị</option>
+            <option value="Trên 15 thiết bị">Trên 15 thiết bị</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ô nhập bắt buộc khi chọn Mô hình thiết bị là Khác -->
+      <div id="moHinhThietBiKhacWrapper" class="hidden tab-content">
+        <label for="moHinhThietBiKhac" class="block text-[11px] font-bold uppercase tracking-wide text-rose-600 mb-1.5">
+          Nhập mô hình thiết bị khác <span class="text-rose-500">*</span>
+        </label>
+        <input
+          id="moHinhThietBiKhac"
+          type="text"
+          placeholder="Ví dụ: MIKROTIK + TP-LINK..."
+          class="w-full h-11 px-3 rounded-xl border border-rose-300 bg-rose-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-500 focus:bg-white transition"
+        />
+      </div>
+
+      <!-- Số CLs trong năm & TOOL Mỹ bảo -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="soCLs" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Số CLs trong năm
+          </label>
+          <div class="flex items-center h-11 rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand transition">
+            <button
+              type="button"
+              id="btnCLsMinus"
+              class="w-10 h-full flex items-center justify-center bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-lg border-r border-slate-200"
+            >
+              −
+            </button>
+            <input
+              id="soCLs"
+              type="number"
+              min="0"
+              inputmode="numeric"
+              value="0"
+              class="w-full h-full text-center font-bold text-slate-900 focus:outline-none bg-transparent"
+            />
+            <button
+              type="button"
+              id="btnCLsPlus"
+              class="w-10 h-full flex items-center justify-center bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-lg border-l border-slate-200"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="toolMyBao" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            TOOL Mỹ bảo
+          </label>
+          <select
+            id="toolMyBao"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+          >
+            <option value="OK">OK</option>
+            <option value="NOK">NOK</option>
+            <option value="Chưa kiểm tra">Chưa kiểm tra</option>
+            <option value="Không hỗ trợ">Không hỗ trợ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100"></div>
+
+      <!-- NGUYÊN NHÂN LỖI -->
+      <div>
+        <label for="nguyenNhanLoi" class="block text-[11px] font-bold uppercase tracking-wide text-brand mb-1.5">
+          Nguyên nhân lỗi
+        </label>
+        <select
+          id="nguyenNhanLoi"
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+        >
+          <option value="Mất tín hiệu">Mất tín hiệu</option>
+          <option value="Suy hao cao">Suy hao cao</option>
+          <option value="Wifi yếu / chập chờn">Wifi yếu / chập chờn</option>
+          <option value="Hỏng nguồn / thiết bị">Hỏng nguồn / thiết bị</option>
+          <option value="Đứt cáp quang">Đứt cáp quang</option>
+          <option value="Lỗi cấu hình / IP">Lỗi cấu hình / IP</option>
+          <option value="Box 650: Không lên hình / Lỗi HDMI">Box 650: Không lên hình / Lỗi HDMI</option>
+          <option value="Box 650: Treo logo / Chậm lag">Box 650: Treo logo / Chậm lag</option>
+          <option value="Box 650: Mất kết nối Wifi / LAN">Box 650: Mất kết nối Wifi / LAN</option>
+          <option value="Box 650: Lỗi remote / Mất tiếng">Box 650: Lỗi remote / Mất tiếng</option>
+          <option value="Box 650: Lỗi app / Đăng nhập">Box 650: Lỗi app / Đăng nhập</option>
+          <option value="Box 650: Hỏng nguồn / Adapter">Box 650: Hỏng nguồn / Adapter</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <!-- Ô nhập bắt buộc khi chọn Nguyên nhân lỗi là Khác -->
+      <div id="nguyenNhanLoiKhacWrapper" class="hidden tab-content">
+        <label for="nguyenNhanLoiKhac" class="block text-[11px] font-bold uppercase tracking-wide text-rose-600 mb-1.5">
+          Nhập nguyên nhân lỗi khác <span class="text-rose-500">*</span>
+        </label>
+        <input
+          id="nguyenNhanLoiKhac"
+          type="text"
+          placeholder="Nhập chi tiết nguyên nhân lỗi..."
+          class="w-full h-11 px-3 rounded-xl border border-rose-300 bg-rose-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-500 focus:bg-white transition"
+        />
+      </div>
+
+      <!-- PHƯƠNG ÁN XỬ LÝ (Tự động cập nhật theo Nguyên nhân lỗi) -->
+      <div>
+        <label for="phuongAnXuLy" class="block text-[11px] font-bold uppercase tracking-wide text-brand mb-1.5">
+          Phương án xử lý
+        </label>
+        <select
+          id="phuongAnXuLy"
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+        ></select>
+      </div>
+
+      <!-- Ô nhập bắt buộc khi chọn Phương án xử lý là Khác -->
+      <div id="phuongAnXuLyKhacWrapper" class="hidden tab-content">
+        <label for="phuongAnXuLyKhac" class="block text-[11px] font-bold uppercase tracking-wide text-rose-600 mb-1.5">
+          Nhập phương án xử lý khác <span class="text-rose-500">*</span>
+        </label>
+        <input
+          id="phuongAnXuLyKhac"
+          type="text"
+          placeholder="Nhập chi tiết phương án xử lý..."
+          class="w-full h-11 px-3 rounded-xl border border-rose-300 bg-rose-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-500 focus:bg-white transition"
+        />
+      </div>
+
+      <div class="border-t border-slate-100"></div>
+
+      <!-- KHẢO SÁT MD/AP -->
+      <div class="space-y-3 bg-slate-50/80 p-3 rounded-xl border border-slate-100">
+        <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Khảo sát MD / AP</p>
+
+        <!-- Câu 1 -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+            KH có cần trang bị MD/AP không?
+          </label>
+          <div class="grid grid-cols-2 gap-2" data-group="canTrangBi">
+            <button type="button" data-value="Có" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Có
+            </button>
+            <button type="button" data-value="Không" class="pill-btn pill-active h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Không
+            </button>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+            KH có đồng ý mua thêm MD/AP?
+          </label>
+          <div class="grid grid-cols-3 gap-2" data-group="dongYMuaThem">
+            <button type="button" data-value="Có" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Có
+            </button>
+            <button type="button" data-value="Không" class="pill-btn pill-active h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Không
+            </button>
+            <button type="button" data-value="Cân nhắc" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Cân nhắc
+            </button>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+            KTV chủ động lắp AP SE cho KH?
+          </label>
+          <div class="grid grid-cols-2 gap-2" data-group="chuDongLapAP">
+            <button type="button" data-value="Có" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Có
+            </button>
+            <button type="button" data-value="Không" class="pill-btn pill-active h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Không
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NÚT TẠO & COPY KẾT QUẢ -->
+      <button
+        type="button"
+        id="btnGenerateCopy"
+        class="w-full h-12 rounded-xl bg-brand hover:bg-brand-dark active:scale-[0.98] text-white font-bold text-[15px] shadow-btn transition flex items-center justify-center gap-2"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </svg>
+        Tạo &amp; Copy Kết Quả
+      </button>
+
+      <!-- KHUNG XEM TRƯỚC KẾT QUẢ -->
+      <div id="previewContainer" class="hidden tab-content pt-1 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Kết quả đã tạo</span>
+          <button
+            type="button"
+            id="btnCopyAgain"
+            class="text-xs font-bold text-brand hover:underline active:opacity-70"
+          >
+            Copy lại
+          </button>
+        </div>
+        <textarea
+          id="previewText"
+          readonly
+          rows="11"
+          class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-800 text-xs font-mono leading-relaxed focus:outline-none"
+        ></textarea>
+      </div>
+    </main>
+
+    <!-- TAB 2: TRIỂN KHAI -->
+    <section id="tab-trienkhai" class="hidden tab-content bg-white rounded-2xl shadow-card p-4 border border-slate-100 space-y-4">
+      <div>
+        <label for="tkLienHe" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+          Liên hệ KHG
+        </label>
+        <input
+          id="tkLienHe"
+          type="text"
+          placeholder="Nhập số điện thoại / tên KH..."
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand focus:bg-white transition"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="tkGoiCuoc" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Gói cước / Dịch vụ
+          </label>
+          <select id="tkGoiCuoc" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+            <option value="Internet Only">Internet Only</option>
+            <option value="Combo Internet + TV">Combo Internet + TV</option>
+            <option value="Internet + Camera">Internet + Camera</option>
+            <option value="Gói Doanh Nghiệp">Gói Doanh Nghiệp</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tkThietBi" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Thiết bị cấp mới
+          </label>
+          <select id="tkThietBi" class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+            <option value="ONT Wifi 6">ONT Wifi 6</option>
+            <option value="ONT + AP Mesh">ONT + AP Mesh</option>
+            <option value="ONT + FPT Play Box">ONT + FPT Play Box</option>
+            <option value="Chỉ ONT Dual Band">Chỉ ONT Dual Band</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="tkGhiChu" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+          Ghi chú triển khai / Vật tư
+        </label>
+        <textarea
+          id="tkGhiChu"
+          rows="3"
+          placeholder="Số mét cáp, công suất quang, vị trí lắp..."
+          class="w-full p-3 rounded-xl border border-slate-200 bg-slate-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand focus:bg-white transition"
+        ></textarea>
+      </div>
+
+      <button
+        type="button"
+        id="btnCopyTrienKhai"
+        class="w-full h-12 rounded-xl bg-brand hover:bg-brand-dark active:scale-[0.98] text-white font-bold text-[15px] shadow-btn transition flex items-center justify-center gap-2"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+        </svg>
+        Copy Báo Cáo Triển Khai
+      </button>
+    </section>
+
+    <footer class="text-center mt-4 text-[11px] text-slate-400 font-medium">
+      Dữ liệu tự động lưu tạm trên thiết bị • Sẵn sàng sử dụng offline
+    </footer>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div
+    id="toast"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap"
+  >
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toastMessage">Đã tạo &amp; copy kết quả!</span>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'bao_cao_kt_state_v2';
+
+      // State for quick-select pill buttons
+      const pillState = {
+        canTrangBi: 'Không',
+        dongYMuaThem: 'Không',
+        chuDongLapAP: 'Không',
+      };
+
+      // Element references
+      const el = {
+        lienHeKHG: document.getElementById('lienHeKHG'),
+        moHinh: document.getElementById('moHinh'),
+        moHinhThietBi: document.getElementById('moHinhThietBi'),
+        moHinhThietBiKhacWrapper: document.getElementById('moHinhThietBiKhacWrapper'),
+        moHinhThietBiKhac: document.getElementById('moHinhThietBiKhac'),
+        tongThietBiSD: document.getElementById('tongThietBiSD'),
+        soCLs: document.getElementById('soCLs'),
+        toolMyBao: document.getElementById('toolMyBao'),
+        nguyenNhanLoi: document.getElementById('nguyenNhanLoi'),
+        nguyenNhanLoiKhacWrapper: document.getElementById('nguyenNhanLoiKhacWrapper'),
+        nguyenNhanLoiKhac: document.getElementById('nguyenNhanLoiKhac'),
+        phuongAnXuLy: document.getElementById('phuongAnXuLy'),
+        phuongAnXuLyKhacWrapper: document.getElementById('phuongAnXuLyKhacWrapper'),
+        phuongAnXuLyKhac: document.getElementById('phuongAnXuLyKhac'),
+        previewContainer: document.getElementById('previewContainer'),
+        previewText: document.getElementById('previewText'),
+        toast: document.getElementById('toast'),
+        toastMessage: document.getElementById('toastMessage'),
+        iconReset: document.getElementById('iconReset'),
+      };
+
+      let toastTimer = null;
+
+      // Show toast notification
+      function showToast(msg) {
+        el.toastMessage.textContent = msg;
+        el.toast.classList.remove('hidden', 'toast-enter');
+        void el.toast.offsetWidth;
+        el.toast.classList.add('toast-enter');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      // Copy text to clipboard (safe for iFrame/Android WebView)
+      function copyToClipboard(text, successMsg) {
+        try {
+          const temp = document.createElement('textarea');
+          temp.value = text;
+          temp.setAttribute('readonly', '');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          document.body.appendChild(temp);
+          temp.select();
+          temp.setSelectionRange(0, 99999);
+          document.execCommand('copy');
+          document.body.removeChild(temp);
+          showToast(successMsg || 'Đã sao chép!');
+        } catch (err) {
+          showToast('Không thể copy tự động, hãy bôi đen copy.');
+        }
+      }
+
+      // Logic mapping: Nguyên nhân lỗi -> Phương án xử lý tương ứng
+      const SOLUTION_MAP = {
+        'Mất tín hiệu': [
+          'Thay FC',
+          'Hàn nối cáp',
+          'Kéo lại cáp',
+          'Thay dây nhảy quang',
+          'Vệ sinh đầu nối quang / ODF',
+          'Đổi port / xử lý tập điểm',
+          'Khác',
+        ],
+        'Suy hao cao': [
+          'Thay FC',
+          'Vệ sinh đầu nối quang',
+          'Hàn nối cáp',
+          'Thay dây nhảy quang',
+          'Chỉnh lại uốn cong cáp quang',
+          'Kéo lại cáp',
+          'Khác',
+        ],
+        'Wifi yếu / chập chờn': [
+          'Chỉnh lại cấu hình / kênh Wifi',
+          'Tư vấn nâng cấp / lắp thêm AP',
+          'Di dời vị trí đặt thiết bị',
+          'Nâng cấp / thay mới ONT',
+          'KTV chủ động lắp AP SE',
+          'Khác',
+        ],
+        'Hỏng nguồn / thiết bị': [
+          'Thay mới thiết bị ONT',
+          'Thay Adapter / nguồn mới',
+          'Thay thiết bị AP / Mesh',
+          'Kiểm tra lại ổ cắm điện KH',
+          'Khác',
+        ],
+        'Đứt cáp quang': [
+          'Hàn nối cáp',
+          'Kéo lại cáp',
+          'Thay dây nhảy quang',
+          'Thay FC',
+          'Khác',
+        ],
+        'Lỗi cấu hình / IP': [
+          'Chỉnh lại cấu hình / PPPoE',
+          'Reset & cấu hình lại thiết bị',
+          'Cập nhật firmware mới nhất',
+          'Kiểm tra lại VLAN / IP tĩnh',
+          'Khác',
+        ],
+        'Box 650: Không lên hình / Lỗi HDMI': [
+          'Đổi cổng / thay dây HDMI',
+          'Chỉnh lại nguồn vào (Input) TV',
+          'Khởi động lại / reset Box 650',
+          'Thay mới Box 650',
+          'Khác',
+        ],
+        'Box 650: Treo logo / Chậm lag': [
+          'Khởi động lại / rút nguồn Box 650',
+          'Khôi phục cài đặt gốc (Factory Reset)',
+          'Cập nhật / kiểm tra firmware Box 650',
+          'Thay mới Box 650',
+          'Khác',
+        ],
+        'Box 650: Mất kết nối Wifi / LAN': [
+          'Cắm lại / bấm đầu cáp mạng LAN',
+          'Kết nối lại Wifi / đổi băng tần Box 650',
+          'Kiểm tra port LAN trên ONT / AP',
+          'Thay mới Box 650',
+          'Khác',
+        ],
+        'Box 650: Lỗi remote / Mất tiếng': [
+          'Thay pin / pair lại remote Box 650',
+          'Kiểm tra cài đặt âm thanh / HDMI ARC',
+          'Khởi động lại Box 650 & TV',
+          'Thay mới remote / Box 650',
+          'Khác',
+        ],
+        'Box 650: Lỗi app / Đăng nhập': [
+          'Xóa cache / khởi động lại ứng dụng',
+          'Đăng xuất & đăng nhập lại tài khoản',
+          'Khôi phục cài đặt gốc Box 650',
+          'Báo tổng đài / kiểm tra gói cước',
+          'Khác',
+        ],
+        'Box 650: Hỏng nguồn / Adapter': [
+          'Thay Adapter / nguồn Box 650',
+          'Kiểm tra ổ cắm điện / đổi nguồn',
+          'Thay mới Box 650',
+          'Khác',
+        ],
+        'Khác': [
+          'Hỗ trợ kiểm tra & xử lý tại chỗ',
+          'Tư vấn hướng dẫn KH sử dụng',
+          'Chuyển tuyến trên hỗ trợ',
+          'Khác',
+        ],
+      };
+
+      // Populate Phương án xử lý dropdown based on selected Nguyên nhân lỗi
+      function updateSolutionsByError(selectedSolution = null) {
+        const errorReason = el.nguyenNhanLoi.value;
+        const solutions = SOLUTION_MAP[errorReason] || SOLUTION_MAP['Khác'];
+        el.phuongAnXuLy.innerHTML = '';
+        solutions.forEach((sol) => {
+          const opt = document.createElement('option');
+          opt.value = sol;
+          opt.textContent = sol;
+          el.phuongAnXuLy.appendChild(opt);
+        });
+        if (selectedSolution && solutions.includes(selectedSolution)) {
+          el.phuongAnXuLy.value = selectedSolution;
+        }
+      }
+
+      // Sync quick-select pill UI
+      function syncPillUI() {
+        document.querySelectorAll('[data-group]').forEach((group) => {
+          const key = group.getAttribute('data-group');
+          const activeVal = pillState[key];
+          group.querySelectorAll('.pill-btn').forEach((btn) => {
+            if (btn.getAttribute('data-value') === activeVal) {
+              btn.classList.add('pill-active');
+            } else {
+              btn.classList.remove('pill-active');
+            }
+          });
+        });
+      }
+
+      // Show/hide custom device model input
+      function toggleCustomDeviceModel() {
+        if (el.moHinhThietBi.value === 'Khác') {
+          el.moHinhThietBiKhacWrapper.classList.remove('hidden');
+        } else {
+          el.moHinhThietBiKhacWrapper.classList.add('hidden');
+          el.moHinhThietBiKhac.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      }
+
+      // Show/hide custom error reason input
+      function toggleCustomErrorReason() {
+        if (el.nguyenNhanLoi.value === 'Khác') {
+          el.nguyenNhanLoiKhacWrapper.classList.remove('hidden');
+        } else {
+          el.nguyenNhanLoiKhacWrapper.classList.add('hidden');
+          el.nguyenNhanLoiKhac.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      }
+
+      // Show/hide custom solution input
+      function toggleCustomSolution() {
+        if (el.phuongAnXuLy.value === 'Khác') {
+          el.phuongAnXuLyKhacWrapper.classList.remove('hidden');
+        } else {
+          el.phuongAnXuLyKhacWrapper.classList.add('hidden');
+          el.phuongAnXuLyKhac.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+        }
+      }
+
+      // Save state to localStorage
+      function saveState() {
+        const data = {
+          lienHeKHG: el.lienHeKHG.value,
+          moHinh: el.moHinh.value,
+          moHinhThietBi: el.moHinhThietBi.value,
+          moHinhThietBiKhac: el.moHinhThietBiKhac.value,
+          tongThietBiSD: el.tongThietBiSD.value,
+          soCLs: el.soCLs.value,
+          toolMyBao: el.toolMyBao.value,
+          nguyenNhanLoi: el.nguyenNhanLoi.value,
+          nguyenNhanLoiKhac: el.nguyenNhanLoiKhac.value,
+          phuongAnXuLy: el.phuongAnXuLy.value,
+          phuongAnXuLyKhac: el.phuongAnXuLyKhac.value,
+          pillState,
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      // Load state from localStorage
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.lienHeKHG !== undefined) el.lienHeKHG.value = data.lienHeKHG;
+          if (data.moHinh) el.moHinh.value = data.moHinh;
+          if (data.moHinhThietBi) el.moHinhThietBi.value = data.moHinhThietBi;
+          if (data.moHinhThietBiKhac !== undefined) el.moHinhThietBiKhac.value = data.moHinhThietBiKhac;
+          if (data.tongThietBiSD) el.tongThietBiSD.value = data.tongThietBiSD;
+          if (data.soCLs !== undefined) el.soCLs.value = data.soCLs;
+          if (data.toolMyBao) el.toolMyBao.value = data.toolMyBao;
+          if (data.nguyenNhanLoi) el.nguyenNhanLoi.value = data.nguyenNhanLoi;
+          if (data.nguyenNhanLoiKhac !== undefined) el.nguyenNhanLoiKhac.value = data.nguyenNhanLoiKhac;
+          updateSolutionsByError(data.phuongAnXuLy);
+          if (data.phuongAnXuLyKhac !== undefined) el.phuongAnXuLyKhac.value = data.phuongAnXuLyKhac;
+          toggleCustomDeviceModel();
+          toggleCustomErrorReason();
+          toggleCustomSolution();
+          if (data.pillState) {
+            Object.assign(pillState, data.pillState);
+            syncPillUI();
+          }
+        } catch (e) {}
+      }
+
+      // Tab switching
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('bg-white', 'text-brand', 'shadow-sm', 'font-bold');
+            b.classList.add('text-slate-600', 'font-semibold');
+          });
+          btn.classList.add('bg-white', 'text-brand', 'shadow-sm', 'font-bold');
+          btn.classList.remove('text-slate-600', 'font-semibold');
+
+          ['baotri', 'trienkhai'].forEach((id) => {
+            const panel = document.getElementById('tab-' + id);
+            if (id === target) {
+              panel.classList.remove('hidden');
+            } else {
+              panel.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Pill buttons click handler
+      document.querySelectorAll('[data-group]').forEach((group) => {
+        const key = group.getAttribute('data-group');
+        group.querySelectorAll('.pill-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            pillState[key] = btn.getAttribute('data-value');
+            syncPillUI();
+            saveState();
+          });
+        });
+      });
+
+      // CLs +/- stepper
+      document.getElementById('btnCLsMinus').addEventListener('click', () => {
+        const val = Math.max(0, (parseInt(el.soCLs.value, 10) || 0) - 1);
+        el.soCLs.value = val;
+        saveState();
+      });
+      document.getElementById('btnCLsPlus').addEventListener('click', () => {
+        const val = (parseInt(el.soCLs.value, 10) || 0) + 1;
+        el.soCLs.value = val;
+        saveState();
+      });
+
+      // Paste button for Liên hệ KHG
+      document.getElementById('btnPasteContact').addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.readText) {
+            const text = await navigator.clipboard.readText();
+            if (text) {
+              el.lienHeKHG.value = text.trim();
+              saveState();
+              showToast('Đã dán từ bộ nhớ tạm!');
+              return;
+            }
+          }
+          el.lienHeKHG.focus();
+          showToast('Nhấn giữ ô để dán.');
+        } catch (err) {
+          el.lienHeKHG.focus();
+          showToast('Nhấn giữ ô để dán.');
+        }
+      });
+
+      // Handle Mô hình thiết bị change
+      el.moHinhThietBi.addEventListener('change', () => {
+        toggleCustomDeviceModel();
+        saveState();
+      });
+
+      // Dynamically update Phương án xử lý when Nguyên nhân lỗi changes
+      el.nguyenNhanLoi.addEventListener('change', () => {
+        updateSolutionsByError();
+        toggleCustomErrorReason();
+        toggleCustomSolution();
+        saveState();
+      });
+
+      // Handle Phương án xử lý change
+      el.phuongAnXuLy.addEventListener('change', () => {
+        toggleCustomSolution();
+        saveState();
+      });
+
+      // Save state on any field change
+      [
+        el.lienHeKHG,
+        el.moHinh,
+        el.moHinhThietBi,
+        el.moHinhThietBiKhac,
+        el.tongThietBiSD,
+        el.soCLs,
+        el.toolMyBao,
+        el.nguyenNhanLoi,
+        el.nguyenNhanLoiKhac,
+        el.phuongAnXuLy,
+        el.phuongAnXuLyKhac,
+      ].forEach((input) => {
+        input.addEventListener('input', saveState);
+        input.addEventListener('change', saveState);
+      });
+
+      // Reset form button
+      document.getElementById('btnResetForm').addEventListener('click', () => {
+        el.iconReset.classList.remove('spin-once');
+        void el.iconReset.offsetWidth;
+        el.iconReset.classList.add('spin-once');
+
+        el.lienHeKHG.value = '';
+        el.moHinh.selectedIndex = 0;
+        el.moHinhThietBi.selectedIndex = 0;
+        el.moHinhThietBiKhac.value = '';
+        toggleCustomDeviceModel();
+        el.tongThietBiSD.selectedIndex = 0;
+        el.soCLs.value = '0';
+        el.toolMyBao.selectedIndex = 0;
+        el.nguyenNhanLoi.selectedIndex = 0;
+        el.nguyenNhanLoiKhac.value = '';
+        updateSolutionsByError();
+        el.phuongAnXuLyKhac.value = '';
+        toggleCustomErrorReason();
+        toggleCustomSolution();
+
+        pillState.canTrangBi = 'Không';
+        pillState.dongYMuaThem = 'Không';
+        pillState.chuDongLapAP = 'Không';
+        syncPillUI();
+
+        el.previewContainer.classList.add('hidden');
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        showToast('Đã làm mới biểu mẫu!');
+      });
+
+      // Helper getters for custom inputs
+      function getMoHinhThietBiValue() {
+        return el.moHinhThietBi.value === 'Khác'
+          ? el.moHinhThietBiKhac.value.trim()
+          : el.moHinhThietBi.value;
+      }
+
+      function getNguyenNhanLoiValue() {
+        return el.nguyenNhanLoi.value === 'Khác'
+          ? el.nguyenNhanLoiKhac.value.trim()
+          : el.nguyenNhanLoi.value;
+      }
+
+      function getPhuongAnXuLyValue() {
+        return el.phuongAnXuLy.value === 'Khác'
+          ? el.phuongAnXuLyKhac.value.trim()
+          : el.phuongAnXuLy.value;
+      }
+
+      // Build report
+      function buildReport() {
+        const lines = [
+          `- Số CLs trong năm: ${el.soCLs.value || '0'}`,
+          `- Liên hệ KHG: ${el.lienHeKHG.value.trim()}`,
+          `- Mô hình : ${el.moHinh.value}`,
+          `- Mô hình thiết bị: ${getMoHinhThietBiValue()}`,
+          `- Tổng thiết bị SD: ${el.tongThietBiSD.value}`,
+          `- Nguyên nhân lỗi: ${getNguyenNhanLoiValue()}`,
+          `- Phương án xử lý : ${getPhuongAnXuLyValue()}`,
+          `- TOOL Mỹ bảo: ${el.toolMyBao.value}`,
+          `- KH có cần trang bị MD/AP không: ${pillState.canTrangBi}`,
+          `- KH có đồng ý mua thêm MD/AP: ${pillState.dongYMuaThem}`,
+          `- KTV chủ động lắp AP SE cho KH: ${pillState.chuDongLapAP}`,
+        ];
+        return lines.join('\n');
+      }
+
+      document.getElementById('btnGenerateCopy').addEventListener('click', () => {
+        if (el.moHinhThietBi.value === 'Khác' && !el.moHinhThietBiKhac.value.trim()) {
+          el.moHinhThietBiKhac.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          el.moHinhThietBiKhac.focus();
+          showToast('Vui lòng nhập Mô hình thiết bị khác!');
+          return;
+        }
+        el.moHinhThietBiKhac.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+
+        if (el.nguyenNhanLoi.value === 'Khác' && !el.nguyenNhanLoiKhac.value.trim()) {
+          el.nguyenNhanLoiKhac.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          el.nguyenNhanLoiKhac.focus();
+          showToast('Vui lòng nhập Nguyên nhân lỗi khác!');
+          return;
+        }
+        el.nguyenNhanLoiKhac.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+
+        if (el.phuongAnXuLy.value === 'Khác' && !el.phuongAnXuLyKhac.value.trim()) {
+          el.phuongAnXuLyKhac.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+          el.phuongAnXuLyKhac.focus();
+          showToast('Vui lòng nhập Phương án xử lý khác!');
+          return;
+        }
+        el.phuongAnXuLyKhac.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+
+        const report = buildReport();
+        el.previewText.value = report;
+        el.previewContainer.classList.remove('hidden');
+        copyToClipboard(report, 'Đã tạo & copy kết quả!');
+      });
+
+      document.getElementById('btnCopyAgain').addEventListener('click', () => {
+        if (el.previewText.value) {
+          copyToClipboard(el.previewText.value, 'Đã copy lại kết quả!');
+        }
+      });
+
+      // Triển khai quick copy
+      document.getElementById('btnCopyTrienKhai').addEventListener('click', () => {
+        const lh = document.getElementById('tkLienHe').value.trim();
+        const goi = document.getElementById('tkGoiCuoc').value;
+        const tb = document.getElementById('tkThietBi').value;
+        const note = document.getElementById('tkGhiChu').value.trim();
+        const report = [
+          `[BÁO CÁO TRIỂN KHAI]`,
+          `- Liên hệ KHG: ${lh}`,
+          `- Gói cước / Dịch vụ: ${goi}`,
+          `- Thiết bị cấp mới: ${tb}`,
+          `- Ghi chú: ${note}`,
+        ].join('\n');
+        copyToClipboard(report, 'Đã copy báo cáo triển khai!');
+      });
+
+      // Initialize app
+      updateSolutionsByError();
+      loadState();
+      syncPillUI();
+
+      // Setup runtime PWA manifest & Service Worker (for HTTPS hosting)
+      (function setupPwa() {
+        try {
+          const svgIcon = encodeURIComponent(
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1d6ce0"/><path d="M96 48a48 48 0 1 0 0 96 48 48 0 0 0 0-96zm0 24a24 24 0 1 1 0 48 24 24 0 0 1 0-48z" fill="#fff"/></svg>'
+          );
+          const manifestObj = {
+            name: 'Báo Cáo Kỹ Thuật',
+            short_name: 'Báo Cáo KT',
+            start_url: './',
+            scope: './',
+            display: 'standalone',
+            background_color: '#f1f5f9',
+            theme_color: '#1d6ce0',
+            icons: [
+              { src: 'data:image/svg+xml,' + svgIcon, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+              { src: 'data:image/svg+xml,' + svgIcon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' },
+            ],
+          };
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const linkEl = document.getElementById('pwa-manifest-link');
+          if (linkEl) linkEl.setAttribute('href', manifestUrl);
+        } catch (e) {}
+
+        let deferredPrompt = null;
+        const banner = document.getElementById('pwaInstallBanner');
+        const btnInstall = document.getElementById('btnInstallPwa');
+        const btnDismiss = document.getElementById('btnDismissPwa');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (banner) banner.classList.remove('hidden');
+        });
+
+        if (btnInstall) {
+          btnInstall.addEventListener('click', async () => {
+            if (!deferredPrompt) {
+              showToast('Mở bằng Chrome → 3 chấm → Thêm vào màn hình chính');
+              return;
+            }
+            deferredPrompt.prompt();
+            await deferredPrompt.userChoice;
+            deferredPrompt = null;
+            if (banner) banner.classList.add('hidden');
+          });
+        }
+
+        if (btnDismiss && banner) {
+          btnDismiss.addEventListener('click', () => banner.classList.add('hidden'));
+        }
+
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+          const swCode = `
+            const CACHE = 'baocao-kt-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+              e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./']).catch(() => {})));
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                caches.match(e.request).then((cached) => cached || fetch(e.request).then((res) => {
+                  const copy = res.clone();
+                  caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+                  return res;
+                }).catch(() => cached))
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: 'application/javascript' });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl).catch(() => {});
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
