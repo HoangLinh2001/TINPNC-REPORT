@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1d6ce0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Báo Cáo KT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link id="pwa-manifest-link" rel="manifest" href="manifest.json" />
+  <title>Báo Cáo Kỹ Thuật</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              DEFAULT: '#1d6ce0',
+              dark: '#1557b8',
+              light: '#e8f1fd',
+            },
+            surface: '#f1f5f9',
+          },
+          boxShadow: {
+            card: '0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04)',
+            btn: '0 4px 12px rgba(29, 108, 224, 0.28)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+
+    /* Prevent iOS/Android auto-zoom on input focus */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+
+    /* Custom sleek select arrow */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px 16px;
+      padding-right: 36px !important;
+    }
+
+    .tab-content {
+      animation: fadeIn 0.18s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-enter {
+      animation: slideUpToast 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes slideUpToast {
+      from { opacity: 0; transform: translate(-50%, 16px) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+
+    .spin-once {
+      animation: spin360 0.45s ease-in-out;
+    }
+    @keyframes spin360 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .pill-active {
+      background-color: #1d6ce0 !important;
+      color: #ffffff !important;
+      border-color: #1d6ce0 !important;
+      box-shadow: 0 2px 6px rgba(29, 108, 224, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-surface pb-10">
+
+  <!-- Main Mobile Container -->
+  <div class="w-full max-w-md mx-auto px-3 pt-3 sm:pt-5">
+
+    <!-- 1. HEADER CARD -->
+    <header class="bg-white rounded-2xl shadow-card p-3 flex items-center justify-between mb-3 border border-slate-100">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-xl bg-brand flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-lg font-extrabold text-slate-900 tracking-tight leading-tight truncate">Báo Cáo Kỹ Thuật</h1>
+          <p class="text-[11px] font-medium text-slate-400 leading-tight mt-0.5">Hỗ trợ KTV Bảo trì &amp; Triển khai</p>
+        </div>
+      </div>
+
+      <button
+        id="btnResetForm"
+        type="button"
+        title="Làm mới form"
+        class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 transition flex items-center justify-center text-slate-600 shrink-0"
+      >
+        <svg id="iconReset" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+          <path d="M16 16h5v5"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- PWA INSTALL BANNER (Android / Chromium) -->
+    <div id="pwaInstallBanner" class="hidden bg-brand-light border border-brand/20 rounded-2xl p-3 mb-3 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <p class="text-xs font-bold text-brand truncate">Cài đặt App Báo Cáo KT</p>
+        <p class="text-[11px] text-slate-600 leading-tight">Chạy toàn màn hình &amp; offline trên Android</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnInstallPwa" type="button" class="px-3 py-1.5 rounded-xl bg-brand text-white text-xs font-bold active:scale-95 transition">
+          Cài đặt
+        </button>
+        <button id="btnDismissPwa" type="button" class="px-2 py-1.5 rounded-xl text-slate-500 hover:bg-white/70 text-xs font-semibold">
+          Ẩn
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. SEGMENTED CONTROL TABS -->
+    <nav class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-3" role="tablist">
+      <button
+        type="button"
+        data-tab="baotri"
+        class="tab-btn py-2 px-2 rounded-xl text-sm font-bold transition-all bg-white text-brand shadow-sm"
+      >
+        Bảo trì
+      </button>
+      <button
+        type="button"
+        data-tab="trienkhai"
+        class="tab-btn py-2 px-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+      >
+        Triển khai
+      </button>
+    </nav>
+
+    <!-- TAB 1: BẢO TRÌ -->
+    <main id="tab-baotri" class="tab-content bg-white rounded-2xl shadow-card p-4 border border-slate-100 space-y-4">
+
+      <!-- Liên hệ KHG -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="lienHeKHG" class="text-[11px] font-bold uppercase tracking-wide text-slate-600">
+            Liên hệ KHG
+          </label>
+          <button
+            type="button"
+            id="btnPasteContact"
+            class="text-[10px] font-semibold italic text-brand hover:underline active:opacity-70"
+          >
+            (chạm để dán)
+          </button>
+        </div>
+        <input
+          id="lienHeKHG"
+          type="text"
+          inputmode="text"
+          placeholder="Nhập hoặc dán thông tin liên hệ..."
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand focus:bg-white transition"
+        />
+      </div>
+
+      <!-- MÔ HÌNH -->
+      <div>
+        <label for="moHinh" class="block text-[11px] font-bold uppercase tracking-wide text-brand mb-1.5">
+          Mô hình
+        </label>
+        <select
+          id="moHinh"
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+        >
+          <option value="Căn hộ">Căn hộ</option>
+          <option value="Nhà phố / Nhiều tầng">Nhà phố / Nhiều tầng</option>
+          <option value="Văn phòng / Cửa hàng">Văn phòng / Cửa hàng</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <!-- Mô hình thiết bị & Tổng thiết bị SD -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="moHinhThietBi" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Mô hình thiết bị
+          </label>
+          <select
+            id="moHinhThietBi"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+          >
+            <option value="AX3000CV2+ONT">AX3000CV2+ONT</option>
+            <option value="AX3000HV2">AX3000HV2</option>
+            <option value="MIKROTIK+AP AX3000CV2">MIKROTIK+AP AX3000CV2</option>
+            <option value="MIKROTIK+UNIFI">MIKROTIK+UNIFI</option>
+            <option value="MIKROTIK+ARUBA">MIKROTIK+ARUBA</option>
+            <option value="Khác">Khác (tự nhập...)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="tongThietBiSD" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Tổng thiết bị SD
+          </label>
+          <select
+            id="tongThietBiSD"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+          >
+            <option value="Dưới 5 thiết bị">Dưới 5 thiết bị</option>
+            <option value="Từ 5 - 10 thiết bị">Từ 5 - 10 thiết bị</option>
+            <option value="Từ 10 - 15 thiết bị">Từ 10 - 15 thiết bị</option>
+            <option value="Trên 15 thiết bị">Trên 15 thiết bị</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ô nhập bắt buộc khi chọn Mô hình thiết bị là Khác -->
+      <div id="moHinhThietBiKhacWrapper" class="hidden tab-content">
+        <label for="moHinhThietBiKhac" class="block text-[11px] font-bold uppercase tracking-wide text-rose-600 mb-1.5">
+          Nhập mô hình thiết bị khác <span class="text-rose-500">*</span>
+        </label>
+        <input
+          id="moHinhThietBiKhac"
+          type="text"
+          placeholder="Ví dụ: MIKROTIK + TP-LINK..."
+          class="w-full h-11 px-3 rounded-xl border border-rose-300 bg-rose-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-500 focus:bg-white transition"
+        />
+      </div>
+
+      <!-- Số CLs trong năm & TOOL Mỹ bảo -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="soCLs" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            Số CLs trong năm
+          </label>
+          <div class="flex items-center h-11 rounded-xl border border-slate-200 bg-white overflow-hidden focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand transition">
+            <button
+              type="button"
+              id="btnCLsMinus"
+              class="w-10 h-full flex items-center justify-center bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-lg border-r border-slate-200"
+            >
+              −
+            </button>
+            <input
+              id="soCLs"
+              type="number"
+              min="0"
+              inputmode="numeric"
+              value="0"
+              class="w-full h-full text-center font-bold text-slate-900 focus:outline-none bg-transparent"
+            />
+            <button
+              type="button"
+              id="btnCLsPlus"
+              class="w-10 h-full flex items-center justify-center bg-slate-50 hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-lg border-l border-slate-200"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="toolMyBao" class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1.5">
+            TOOL Mỹ bảo
+          </label>
+          <select
+            id="toolMyBao"
+            class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+          >
+            <option value="OK">OK</option>
+            <option value="NOK">NOK</option>
+            <option value="Chưa kiểm tra">Chưa kiểm tra</option>
+            <option value="Không hỗ trợ">Không hỗ trợ</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-100"></div>
+
+      <!-- NGUYÊN NHÂN LỖI -->
+      <div>
+        <label for="nguyenNhanLoi" class="block text-[11px] font-bold uppercase tracking-wide text-brand mb-1.5">
+          Nguyên nhân lỗi
+        </label>
+        <select
+          id="nguyenNhanLoi"
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+        >
+          <option value="Mất tín hiệu">Mất tín hiệu</option>
+          <option value="Suy hao cao">Suy hao cao</option>
+          <option value="Wifi yếu / chập chờn">Wifi yếu / chập chờn</option>
+          <option value="Hỏng nguồn / thiết bị">Hỏng nguồn / thiết bị</option>
+          <option value="Đứt cáp quang">Đứt cáp quang</option>
+          <option value="Lỗi cấu hình / IP">Lỗi cấu hình / IP</option>
+          <option value="Box 650: Không lên hình / Lỗi HDMI">Box 650: Không lên hình / Lỗi HDMI</option>
+          <option value="Box 650: Treo logo / Chậm lag">Box 650: Treo logo / Chậm lag</option>
+          <option value="Box 650: Mất kết nối Wifi / LAN">Box 650: Mất kết nối Wifi / LAN</option>
+          <option value="Box 650: Lỗi remote / Mất tiếng">Box 650: Lỗi remote / Mất tiếng</option>
+          <option value="Box 650: Lỗi app / Đăng nhập">Box 650: Lỗi app / Đăng nhập</option>
+          <option value="Box 650: Hỏng nguồn / Adapter">Box 650: Hỏng nguồn / Adapter</option>
+          <option value="Khác">Khác</option>
+        </select>
+      </div>
+
+      <!-- Ô nhập bắt buộc khi chọn Nguyên nhân lỗi là Khác -->
+      <div id="nguyenNhanLoiKhacWrapper" class="hidden tab-content">
+        <label for="nguyenNhanLoiKhac" class="block text-[11px] font-bold uppercase tracking-wide text-rose-600 mb-1.5">
+          Nhập nguyên nhân lỗi khác <span class="text-rose-500">*</span>
+        </label>
+        <input
+          id="nguyenNhanLoiKhac"
+          type="text"
+          placeholder="Nhập chi tiết nguyên nhân lỗi..."
+          class="w-full h-11 px-3 rounded-xl border border-rose-300 bg-rose-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-500 focus:bg-white transition"
+        />
+      </div>
+
+      <!-- PHƯƠNG ÁN XỬ LÝ (Tự động cập nhật theo Nguyên nhân lỗi) -->
+      <div>
+        <label for="phuongAnXuLy" class="block text-[11px] font-bold uppercase tracking-wide text-brand mb-1.5">
+          Phương án xử lý
+        </label>
+        <select
+          id="phuongAnXuLy"
+          class="w-full h-11 px-3 rounded-xl border border-slate-200 bg-white text-slate-900 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand transition"
+        ></select>
+      </div>
+
+      <!-- Ô nhập bắt buộc khi chọn Phương án xử lý là Khác -->
+      <div id="phuongAnXuLyKhacWrapper" class="hidden tab-content">
+        <label for="phuongAnXuLyKhac" class="block text-[11px] font-bold uppercase tracking-wide text-rose-600 mb-1.5">
+          Nhập phương án xử lý khác <span class="text-rose-500">*</span>
+        </label>
+        <input
+          id="phuongAnXuLyKhac"
+          type="text"
+          placeholder="Nhập chi tiết phương án xử lý..."
+          class="w-full h-11 px-3 rounded-xl border border-rose-300 bg-rose-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-200 focus:border-rose-500 focus:bg-white transition"
+        />
+      </div>
+
+      <div class="border-t border-slate-100"></div>
+
+      <!-- KHẢO SÁT MD/AP -->
+      <div class="space-y-3 bg-slate-50/80 p-3 rounded-xl border border-slate-100">
+        <p class="text-[11px] font-bold uppercase tracking-wide text-slate-500">Khảo sát MD / AP</p>
+
+        <!-- Câu 1 -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+            KH có cần trang bị MD/AP không?
+          </label>
+          <div class="grid grid-cols-2 gap-2" data-group="canTrangBi">
+            <button type="button" data-value="Có" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Có
+            </button>
+            <button type="button" data-value="Không" class="pill-btn pill-active h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Không
+            </button>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+            KH có đồng ý mua thêm MD/AP?
+          </label>
+          <div class="grid grid-cols-3 gap-2" data-group="dongYMuaThem">
+            <button type="button" data-value="Có" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Có
+            </button>
+            <button type="button" data-value="Không" class="pill-btn pill-active h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Không
+            </button>
+            <button type="button" data-value="Cân nhắc" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Cân nhắc
+            </button>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">
+            KTV chủ động lắp AP SE cho KH?
+          </label>
+          <div class="grid grid-cols-2 gap-2" data-group="chuDongLapAP">
+            <button type="button" data-value="Có" class="pill-btn h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Có
+            </button>
+            <button type="button" data-value="Không" class="pill-btn pill-active h-9 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-600 transition active:scale-95">
+              Không
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NÚT TẠO & COPY KẾT QUẢ -->
+      <button
+        type="button"
+        id="btnGenerateCopy"
+        class="w-full h-12 rounded-xl bg-brand hover:bg-brand-dark active:scale-[0.98] text-white font-bold text-[15px] shadow-btn transition flex items-center justify-center gap-2"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" 
