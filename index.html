@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu mẫu Báo cáo & Đăng ký thi công FPT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #ea580c;
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(234, 88, 12, 0.35);
+    }
+    /* Custom Select Dropdown */
+    .custom-select-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .custom-select-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .custom-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-radius: 0.75rem;
+      background-color: #020617;
+      border: 1px solid #334155;
+      padding: 0.625rem 0.875rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .custom-select-trigger:hover {
+      border-color: #475569;
+      background-color: #0f172a;
+    }
+    .custom-select-trigger[aria-expanded="true"],
+    .custom-select-trigger:focus-visible {
+      outline: none;
+      border-color: #f97316;
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.2);
+      background-color: #0f172a;
+    }
+    .custom-select-trigger.is-placeholder {
+      color: #94a3b8;
+    }
+    .custom-select-chevron {
+      width: 1rem;
+      height: 1rem;
+      color: #94a3b8;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+    .custom-select-trigger[aria-expanded="true"] .custom-select-chevron {
+      transform: rotate(180deg);
+      color: #fb923c;
+    }
+    .custom-select-menu {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 0.375rem);
+      z-index: 40;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 0.875rem;
+      padding: 0.375rem;
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.04);
+      max-height: 16rem;
+      overflow-y: auto;
+      transform-origin: top center;
+      animation: dropdownIn 0.14s ease-out;
+    }
+    .custom-select-menu.hidden {
+      display: none;
+    }
+    @keyframes dropdownIn {
+      from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .custom-select-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.8125rem;
+      color: #e2e8f0;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.12s ease, color 0.12s ease;
+    }
+    .custom-select-option:hover {
+      background-color: #1e293b;
+      color: #ffffff;
+    }
+    .custom-select-option.is-selected {
+      background-color: rgba(234, 88, 12, 0.18);
+      color: #fdba74;
+      font-weight: 500;
+    }
+    .custom-select-option.is-placeholder-opt {
+      color: #94a3b8;
+    }
+    .custom-select-check {
+      width: 0.95rem;
+      height: 0.95rem;
+      color: #fb923c;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-orange-600 flex items-center justify-center font-bold text-white shadow-lg shadow-orange-600/30">
+          FPT
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">
+            Báo cáo & Đăng ký thi công
+          </h1>
+          <p class="text-xs text-slate-400">Gợi ý logic theo nhóm lỗi, sao chép chuẩn & lưu lịch sử</p>
+        </div>
+      </div>
+
+      <!-- Chuyển tab -->
+      <nav class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 self-start sm:self-auto" role="tablist">
+        <button
+          id="tab-form"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition"
+        >
+          Biểu mẫu báo cáo
+        </button>
+        <button
+          id="tab-register"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition"
+        >
+          Đăng ký thi công
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Cột trái: Form -->
+    <section class="lg:col-span-7 space-y-5">
+      <!-- VIEW 1: BIỂU MẪU BÁO CÁO -->
+      <div id="view-form" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <h2 class="text-base font-semibold text-white">Thông tin báo cáo sự cố</h2>
+            <p class="text-xs text-slate-400">Thứ tự chuẩn + gợi ý logic tự động theo nhóm lỗi</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="btn-fill-sample"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition"
+            >
+              Điền mẫu
+            </button>
+            <button
+              id="btn-reset-form"
+              type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-rose-950 text-rose-300 border border-slate-700 transition"
+            >
+              Xóa trắng
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- 1. Số CLs trong năm -->
+          <div>
+            <label for="clsInYear" class="block text-xs font-medium text-slate-300 mb-1.5">Số CLs trong năm</label>
+            <input
+              id="clsInYear"
+              type="text"
+              placeholder="VD: 2"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+            />
+          </div>
+
+          <!-- 2. Liên hệ KHG -->
+          <div>
+            <label for="contactPhone" class="block text-xs font-medium text-slate-300 mb-1.5">Liên hệ KHG</label>
+            <input
+              id="contactPhone"
+              type="tel"
+              placeholder="VD: 0901234567"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+            />
+          </div>
+
+          <!-- 3. Mô hình -->
+          <div class="sm:col-span-2">
+            <label for="houseModel" class="block text-xs font-medium text-slate-300 mb-1.5">Mô hình</label>
+            <select
+              id="houseModel"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="">-- Chọn mô hình --</option>
+              <option value="Nhà cấp 4">Nhà cấp 4</option>
+              <option value="Nhà 1 trệt 1 lầu">Nhà 1 trệt 1 lầu</option>
+              <option value="Nhà 2 tầng">Nhà 2 tầng</option>
+              <option value="Nhà 3 tầng+">Nhà 3 tầng+</option>
+              <option value="Chung cư / Căn hộ">Chung cư / Căn hộ</option>
+              <option value="Khác">Khác</option>
+            </select>
+            <div id="houseModelOtherWrap" class="hidden mt-2">
+              <input
+                id="houseModelOther"
+                type="text"
+                placeholder="Nhập mô hình khác..."
+                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+              />
+            </div>
+          </div>
+
+          <!-- 4. Mô hình thiết bị -->
+          <div class="sm:col-span-2">
+            <label for="deviceModel" class="block text-xs font-medium text-slate-300 mb-1.5">Mô hình thiết bị</label>
+            <select
+              id="deviceModel"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="">-- Chọn mô hình thiết bị --</option>
+              <option value="AX3000CV2+ONT">AX3000CV2+ONT</option>
+              <option value="AX3000HV2">AX3000HV2</option>
+              <option value="MIKROTIK+UNIFI">MIKROTIK+UNIFI</option>
+              <option value="MIKROTIK+ARUBA">MIKROTIK+ARUBA</option>
+              <option value="MIKROTIK+AX3000CV2">MIKROTIK+AX3000CV2</option>
+              <option value="Khác">Khác</option>
+            </select>
+          </div>
+
+          <!-- Mô hình thiết bị (Khác) - bắt buộc nhập tay khi chọn Khác -->
+          <div id="deviceModelOtherWrap" class="hidden sm:col-span-2">
+            <label for="deviceModelOther" class="block text-xs font-medium text-amber-300 mb-1.5">
+              Mô hình thiết bị (Khác) <span class="text-rose-400">*</span>
+            </label>
+            <input
+              id="deviceModelOther"
+              type="text"
+              placeholder="Bắt buộc nhập tay khi chọn Khác..."
+              class="w-full rounded-xl bg-slate-950 border border-amber-500/60 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+            />
+            <p id="deviceModelOtherError" class="hidden mt-1 text-xs text-rose-400">
+              Vui lòng nhập tay Mô hình thiết bị (Khác) trước khi sao chép/lưu.
+            </p>
+          </div>
+
+          <!-- 5. Tổng thiết bị SD -->
+          <div class="sm:col-span-2">
+            <label for="totalDevicesUsed" class="block text-xs font-medium text-slate-300 mb-1.5">Tổng thiết bị SD</label>
+            <select
+              id="totalDevicesUsed"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="">-- Chọn số lượng --</option>
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="Hơn 20">Hơn 20</option>
+            </select>
+          </div>
+
+          <!-- 6. Nguyên nhân lỗi -->
+          <div class="sm:col-span-2">
+            <label for="faultCause" class="block text-xs font-medium text-slate-300 mb-1.5">Nguyên nhân lỗi</label>
+            <select
+              id="faultCause"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="">-- Chọn nguyên nhân lỗi --</option>
+              <option value="Suy hao quang cao trên tuyến">Suy hao quang cao trên tuyến</option>
+              <option value="Đứt dây thuê bao / Rớt cáp">Đứt dây thuê bao / Rớt cáp</option>
+              <option value="Lỗi thiết bị phía KH (Router/Switch/LAN)">Lỗi thiết bị phía KH (Router/Switch/LAN)</option>
+              <option value="Lỗi FPT TV Box 650 (treo/mất tín hiệu/remote)">Lỗi FPT TV Box 650 (treo/mất tín hiệu/remote)</option>
+              <option value="Box TV 650 xem bị giật/xé hình">Box TV 650 xem bị giật/xé hình</option>
+              <option value="Nhiễu sóng WiFi / Đặt thiết bị chưa tối ưu">Nhiễu sóng WiFi / Đặt thiết bị chưa tối ưu</option>
+              <option value="Khác">Khác</option>
+            </select>
+            <div id="faultCauseOtherWrap" class="hidden mt-2">
+              <input
+                id="faultCauseOther"
+                type="text"
+                placeholder="Nhập nguyên nhân lỗi khác..."
+                class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+              />
+            </div>
+
+            <!-- Gợi ý logic theo nhóm lỗi đã chọn -->
+            <div id="faultLogicBox" class="hidden mt-2.5 rounded-xl bg-slate-950/90 border border-amber-500/30 p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wide text-amber-300">
+                  Gợi ý logic theo nhóm lỗi
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    id="btn-apply-fault-logic"
+                    type="button"
+                    class="px-2.5 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/30 text-[11px] font-medium transition"
+                  >
+                    Áp dụng gợi ý
+                  </button>
+                  <button
+                    id="btn-apply-logic-all"
+                    type="button"
+                    class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 text-[11px] font-medium transition"
+                  >
+                    Áp dụng cả TOOL/MD-AP
+                  </button>
+                </div>
+              </div>
+              <p id="faultLogicSteps" class="text-xs text-slate-300 leading-relaxed"></p>
+              <p id="faultLogicRemedy" class="text-[11px] text-emerald-300/90"></p>
+              <p id="faultLogicMeta" class="text-[11px] text-slate-400"></p>
+            </div>
+          </div>
+
+          <!-- 7. Phương án xử lý -->
+          <div class="sm:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="remedyPlan" class="text-xs font-medium text-slate-300">Phương án xử lý</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-quick-remedy="Hàn nối lại mối rớt, vệ sinh đầu APC và đo kiểm suy hao." class="quick-remedy px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Hàn/Vệ sinh</button>
+                <button type="button" data-quick-remedy="Restart thiết bị KH, kiểm tra dây LAN & cấu hình lại cổng." class="quick-remedy px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Xử lý TB KH</button>
+                <button type="button" data-quick-remedy="Reset/cập nhật FPT TV Box 650, kiểm tra HDMI và cấp lại dịch vụ." class="quick-remedy px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-300">Box 650</button>
+              </div>
+            </div>
+            <textarea
+              id="remedyPlan"
+              rows="3"
+              placeholder="Mô tả ngắn gọn phương án xử lý..."
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+            ></textarea>
+          </div>
+
+          <!-- 8. TOOL Mỹ bảo -->
+          <div class="sm:col-span-2">
+            <label for="myBaoTool" class="block text-xs font-medium text-slate-300 mb-1.5">TOOL Mỹ bảo</label>
+            <select
+              id="myBaoTool"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"
+            >
+              <option value="">-- Chọn kết quả --</option>
+              <option value="Đạt">Đạt</option>
+              <option value="Không đạt">Không đạt</option>
+              <option value="Chưa đo">Chưa đo</option>
+            </select>
+          </div>
+
+          <!-- 9. KH có cần trang bị MD/AP không -->
+          <div>
+            <label for="buyMoreMdAp" class="block text-xs font-medium text-slate-300 mb-1.5">KH có cần trang bị MD/AP không</label>
+            <select id="buyMoreMdAp" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
+              <option value="Không">Không</option>
+              <option value="Có">Có</option>
+            </select>
+          </div>
+
+          <!-- 10. KH có đồng ý mua thêm MD/AP -->
+          <div>
+            <label for="agreeBuyMoreMdAp" class="block text-xs font-medium text-slate-300 mb-1.5">KH có đồng ý mua thêm MD/AP</label>
+            <select id="agreeBuyMoreMdAp" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
+              <option value="Không">Không</option>
+              <option value="Có">Có</option>
+            </select>
+          </div>
+
+          <!-- 11. KTV chủ động lắp AP SE cho KH -->
+          <div class="sm:col-span-2">
+            <label for="techActiveApSe" class="block text-xs font-medium text-slate-300 mb-1.5">KTV chủ động lắp AP SE cho KH</label>
+            <select id="techActiveApSe" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500">
+              <option value="Không">Không</option>
+              <option value="Có">Có</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: ĐĂNG KÝ THI CÔNG -->
+      <div id="view-register" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 space-y-5 shadow-xl">
+        <div class="pb-3 border-b border-slate-800">
+          <h2 class="text-base font-semibold text-white">Đăng ký thi công</h2>
+          <p class="text-xs text-slate-400">Xuất đúng 4 dòng khi sao chép / chia sẻ / tải .TXT</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="regFpt" class="block text-xs font-medium text-slate-300 mb-1.5">FPT</label>
+            <input
+              id="regFpt"
+              type="text"
+              placeholder="VD: SGHN999888"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+            />
+          </div>
+
+          <div>
+            <label for="regCccd" class="block text-xs font-medium text-slate-300 mb-1.5">CCCD</label>
+            <input
+              id="regCccd"
+              type="text"
+              placeholder="VD: 079200012345"
+              class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+            />
+          </div>
+
+          <div>
+            <label for="regOpenAxisTime" class="block text-xs font-medium text-slate-300 mb-1.5">ĐĂNG KÝ MỞ TRỤC LÚC</label>
+            <div class="flex gap-2">
+              <input
+                id="regOpenAxisTime"
+                type="text"
+                placeholder="VD: 09:30 27/12/2026"
+                class="flex-1 min-w-0 rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+              />
+              <button
+                id="btn-set-now"
+                type="button"
+                class="shrink-0 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-slate-800 hover:bg-slate-700 text-orange-300 border border-slate-700 transition whitespace-nowrap"
+              >
+                Hiện tại
+              </button>
+            </div>
+          </div>
+
+          <!-- ĐỊA CHỈ THI CÔNG: Tháp, Tầng, Phòng -->
+          <div>
+            <p class="block text-xs font-medium text-slate-300 mb-1.5">ĐỊA CHỈ THI CÔNG</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="regTower" class="block text-[11px] font-medium text-slate-400 mb-1">Tháp</label>
+                <select
+                  id="regTower"
+                  class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-orange-500"
+                >
+                  <option value="">-- Chọn tháp --</option>
+                  <option value="SAV1">SAV1</option>
+                  <option value="SAV2">SAV2</option>
+                  <option value="SAV3">SAV3</option>
+                  <option value="SAV4">SAV4</option>
+                  <option value="SAV5">SAV5</option>
+                  <option value="SAV6">SAV6</option>
+                  <option value="SAV7">SAV7</option>
+                  <option value="SAV8">SAV8</option>
+                </select>
+              </div>
+              <div>
+                <label for="regFloor" class="block text-[11px] font-medium text-slate-400 mb-1">
+                  Tầng <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  id="regFloor"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="2"
+                  placeholder="VD: 05"
+                  class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                />
+                <p id="regFloorError" class="hidden mt-1 text-[11px] text-rose-400">Nhập đúng 2 số.</p>
+              </div>
+              <div>
+                <label for="regRoom" class="block text-[11px] font-medium text-slate-400 mb-1">
+                  Phòng <span class="text-rose-400">*</span>
+                </label>
+                <input
+                  id="regRoom"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="2"
+                  placeholder="VD: 12"
+                  class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-orange-500"
+                />
+                <p id="regRoomError" class="hidden mt-1 text-[11px] text-rose-400">Nhập đúng 2 số.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cột phải: Xem trước & Lịch sử -->
+    <aside class="lg:col-span-5 space-y-5">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl sticky top-24">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-semibold text-white">Xem trước nội dung</h3>
+          <span id="preview-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-orange-500/15 text-orange-300 border border-orange-500/30">
+            Báo cáo
+          </span>
+        </div>
+
+        <pre id="report-preview" class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-80 overflow-auto"></pre>
+        <pre id="register-preview" class="hidden rounded-xl bg-slate-950 border border-slate-800 p-3.5 text-xs text-slate-200 whitespace-pre-wrap leading-relaxed max-h-80 overflow-auto"></pre>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button
+            id="btn-copy"
+            type="button"
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-orange-600 hover:bg-orange-500 text-white shadow-lg shadow-orange-600/25 transition"
+          >
+            Sao chép
+          </button>
+          <button
+            id="btn-share"
+            type="button"
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition"
+          >
+            Chia sẻ
+          </button>
+          <button
+            id="btn-download"
+            type="button"
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition"
+          >
+            Tải .TXT
+          </button>
+        </div>
+
+        <!-- Lịch sử -->
+        <div id="history-section" class="pt-3 border-t border-slate-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-300">Lịch sử gần đây</span>
+            <button id="btn-clear-history" type="button" class="text-[11px] text-rose-400 hover:underline">
+              Xóa lịch sử
+            </button>
+          </div>
+          <div id="history-list" class="space-y-2 max-h-48 overflow-auto pr-1"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs sm:text-sm border border-slate-700 shadow-2xl"></div>
+
+  <!-- Modal sao chép thủ công -->
+  <div id="copy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h4 class="text-sm font-semibold text-white">Sao chép thủ công</h4>
+        <button id="close-copy-modal" type="button" class="text-slate-400 hover:text-white text-sm">✕</button>
+      </div>
+      <p class="text-xs text-slate-400">Trình duyệt chặn clipboard tự động. Nhấn giữ hoặc Ctrl/Cmd + C để sao chép:</p>
+      <textarea id="manual-copy-textarea" rows="8" readonly class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-xs text-slate-100"></textarea>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'fpt_report_history_v1';
+      let activeTab = 'form';
+
+      // Bảng gợi ý logic đầy đủ theo từng nhóm nguyên nhân lỗi
+      const FAULT_LOGIC_MAP = {
+        'Suy hao quang cao trên tuyến': {
+          steps: 'Kiểm tra đèn LOS/PON, đo suy hao tại ODF/Splitter & đầu thuê bao, vệ sinh đầu APC/UPC trước khi báo hàn nối.',
+          remedy: 'Vệ sinh đầu quang APC, kiểm tra mối nối/splitter và đo lại suy hao đạt ngưỡng.',
+          myBaoTool: 'Không đạt',
+          buyMoreMdAp: 'Không',
+          techActiveApSe: 'Không'
+        },
+        'Đứt dây thuê bao / Rớt cáp': {
+          steps: 'Xác định điểm rớt/đứt trên tuyến, kiểm tra an toàn độ cao & hành lang, chuẩn bị dây drop thay thế đúng chiều dài.',
+          remedy: 'Hàn nối hoặc kéo thay đoạn dây thuê bao bị đứt, cố định lại tuyến và đo kiểm tín hiệu.',
+          myBaoTool: 'Không đạt',
+          buyMoreMdAp: 'Không',
+          techActiveApSe: 'Không'
+        },
+        'Lỗi thiết bị phía KH (Router/Switch/LAN)': {
+          steps: 'Cô lập bằng cách test trực tiếp từ ONT/modem, đổi cổng LAN & dây patch test để xác nhận lỗi thuộc thiết bị KH.',
+          remedy: 'Restart thiết bị KH, kiểm tra dây LAN/cổng kết nối và hướng dẫn KH cấu hình lại.',
+          myBaoTool: 'Đạt',
+          buyMoreMdAp: 'Không',
+          techActiveApSe: 'Không'
+        },
+        'Lỗi FPT TV Box 650 (treo/mất tín hiệu/remote)': {
+          steps: 'Kiểm tra nguồn/HDMI/LAN của Box 650, thử đổi cổng TV và đối chiếu luồng IPTV trước khi cấp lại dịch vụ.',
+          remedy: 'Reset/cập nhật FPT TV Box 650, kiểm tra dây HDMI và cấp lại dịch vụ.',
+          myBaoTool: 'Đạt',
+          buyMoreMdAp: 'Không',
+          techActiveApSe: 'Không'
+        },
+        'Box TV 650 xem bị giật/xé hình': {
+          steps: 'Kiểm tra kết nối LAN/WiFi vào Box 650, thử đổi cáp HDMI/cổng HDMI trên TV, kiểm tra độ phân giải hình ảnh và đo kiểm luồng/băng thông.',
+          remedy: 'Kiểm tra/thay cáp HDMI hoặc đổi sang kết nối LAN ổn định, reset/cập nhật phần mềm Box 650 và chỉnh lại độ phân giải phù hợp.',
+          myBaoTool: 'Đạt',
+          buyMoreMdAp: 'Không',
+          techActiveApSe: 'Không'
+        },
+        'Nhiễu sóng WiFi / Đặt thiết bị chưa tối ưu': {
+          steps: 'Quét kênh 2.4GHz/5GHz, kiểm tra vật cản/nguồn nhiễu xung quanh và đánh giá vùng phủ theo mô hình nhà.',
+          remedy: 'Đổi kênh/băng tần WiFi, tối ưu vị trí đặt thiết bị và tư vấn giải pháp mở rộng vùng phủ.',
+          myBaoTool: 'Đạt',
+          buyMoreMdAp: 'Có',
+          techActiveApSe: 'Có'
+        },
+        'Khác': {
+          steps: 'Mô tả rõ triệu chứng thực tế, thiết bị liên quan và kết quả đo kiểm ban đầu để xác định đúng nhóm lỗi.',
+          remedy: 'Kiểm tra tổng thể kết nối, thực hiện thao tác khắc phục phù hợp và đo kiểm lại dịch vụ.',
+          myBaoTool: 'Chưa đo',
+          buyMoreMdAp: 'Không',
+          techActiveApSe: 'Không'
+        }
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+
+      // Kiểm tra bắt buộc nhập tay khi chọn "Khác" ở Mô hình thiết bị
+      function validateDeviceOtherInput(showAlert = true) {
+        const deviceSelect = $('deviceModel');
+        const otherInput = $('deviceModelOther');
+        const errorEl = $('deviceModelOtherError');
+        if (!deviceSelect || !otherInput) return true;
+
+        const isOther = deviceSelect.value === 'Khác';
+        if (!isOther) {
+          otherInput.classList.remove('border-rose-500');
+          if (errorEl) errorEl.classList.add('hidden');
+          return true;
+        }
+
+        const val = otherInput.value.trim();
+        if (!val) {
+          otherInput.classList.add('border-rose-500');
+          if (errorEl) errorEl.classList.remove('hidden');
+          if (showAlert) {
+            otherInput.focus();
+            showToast('Vui lòng nhập tay Mô hình thiết bị (Khác).');
+          }
+          return false;
+        }
+
+        otherInput.classList.remove('border-rose-500');
+        if (errorEl) errorEl.classList.add('hidden');
+        return true;
+      }
+
+      function toggleConditionalInputs(focusOnOpen = false) {
+        const houseVal = $('houseModel')?.value || '';
+        const houseWrap = $('houseModelOtherWrap');
+        if (houseWrap) houseWrap.classList.toggle('hidden', houseVal !== 'Khác');
+
+        const deviceVal = $('deviceModel')?.value || '';
+        const deviceWrap = $('deviceModelOtherWrap');
+        if (deviceWrap) {
+          const show = deviceVal === 'Khác';
+          deviceWrap.classList.toggle('hidden', !show);
+          if (show && focusOnOpen) {
+            setTimeout(() => $('deviceModelOther')?.focus(), 30);
+          }
+        }
+        validateDeviceOtherInput(false);
+
+        const faultVal = $('faultCause')?.value || '';
+        const faultWrap = $('faultCauseOtherWrap');
+        if (faultWrap) faultWrap.classList.toggle('hidden', faultVal !== 'Khác');
+
+        const logicBox = $('faultLogicBox');
+        const logicSteps = $('faultLogicSteps');
+        const logicRemedy = $('faultLogicRemedy');
+        const logicMeta = $('faultLogicMeta');
+        const logic = FAULT_LOGIC_MAP[faultVal];
+        if (logicBox && logicSteps && logicRemedy && logicMeta) {
+          if (logic) {
+            logicSteps.textContent = 'Bước kiểm tra: ' + logic.steps;
+            logicRemedy.textContent = 'Gợi ý xử lý: ' + logic.remedy;
+            logicMeta.textContent = `Gợi ý đi kèm: TOOL Mỹ bảo = ${logic.myBaoTool} · Cần MD/AP = ${logic.buyMoreMdAp} · Lắp AP SE = ${logic.techActiveApSe}`;
+            logicBox.classList.remove('hidden');
+          } else {
+            logicSteps.textContent = '';
+            logicRemedy.textContent = '';
+            logicMeta.textContent = '';
+            logicBox.classList.add('hidden');
+          }
+        }
+      }
+
+      function getFormData() {
+        const houseSelect = $('houseModel')?.value || '';
+        const houseOther = $('houseModelOther')?.value.trim() || '';
+        const houseModel = houseSelect === 'Khác' ? (houseOther || 'Khác') : houseSelect;
+
+        const deviceSelect = $('deviceModel')?.value || '';
+        const deviceOther = $('deviceModelOther')?.value.trim() || '';
+        const deviceModel = deviceSelect === 'Khác' ? (deviceOther || 'Khác') : deviceSelect;
+
+        const faultSelect = $('faultCause')?.value || '';
+        const faultOther = $('faultCauseOther')?.value.trim() || '';
+        const faultCause = faultSelect === 'Khác' ? (faultOther || 'Khác') : faultSelect;
+
+        return {
+          clsInYear: $('clsInYear')?.value.trim() || '',
+          contactPhone: $('contactPhone')?.value.trim() || '',
+          houseModel,
+          deviceModel,
+          deviceModelSelect: deviceSelect,
+          deviceModelOther: deviceOther,
+          faultCause,
+          remedyPlan: $('remedyPlan')?.value.trim() || '',
+          myBaoTool: $('myBaoTool')?.value || '',
+          totalDevicesUsed: $('totalDevicesUsed')?.value || '',
+          buyMoreMdAp: $('buyMoreMdAp')?.value || 'Không',
+          agreeBuyMoreMdAp: $('agreeBuyMoreMdAp')?.value || 'Không',
+          techActiveApSe: $('techActiveApSe')?.value || 'Không'
+        };
+      }
+
+      function buildReportText(d) {
+        const lines = [];
+        lines.push(`- Số CLs trong năm: ${d.clsInYear || '-'}`);
+        lines.push(`- Liên hệ KHG: ${d.contactPhone || '-'}`);
+        lines.push(`- Mô hình : ${d.houseModel || '-'}`);
+        lines.push(`- Mô hình thiết bị: ${d.deviceModel || '-'}`);
+        lines.push(`- Tổng thiết bị SD: ${d.totalDevicesUsed || '-'}`);
+        lines.push(`- Nguyên nhân lỗi: ${d.faultCause || '-'}`);
+        lines.push(`- Phương án xử lý : ${d.remedyPlan || '-'}`);
+        lines.push(`- TOOL Mỹ bảo: ${d.myBaoTool || '-'}`);
+        lines.push(`- KH có cần trang bị MD/AP không: ${d.buyMoreMdAp}`);
+        lines.push(`- KH có đồng ý mua thêm MD/AP: ${d.agreeBuyMoreMdAp}`);
+        lines.push(`- KTV chủ động lắp AP SE cho KH: ${d.techActiveApSe}`);
+        return lines.join('\n');
+      }
+
+      function buildRegisterText() {
+        const fpt = $('regFpt')?.value.trim() || '';
+        const cccd = $('regCccd')?.value.trim() || '';
+        const openTime = $('regOpenAxisTime')?.value.trim() || '';
+        const tower = $('regTower')?.value || '';
+        const floor = $('regFloor')?.value.trim() || '';
+        const room = $('regRoom')?.value.trim() || '';
+
+        const addrParts = [];
+        if (tower) addrParts.push(`Lô ${tower}`);
+        if (floor) addrParts.push(`T.${floor}`);
+        if (room) addrParts.push(`P.${room}`);
+        const addr = addrParts.length
+          ? `${addrParts.join(', ')}, BCC The Sun Avenue, Mai Chí Thọ, Phường Bình Trưng, Hồ Chí Minh.`
+          : '';
+
+        return [
+          `- FPT: ${fpt}${fpt && !fpt.endsWith('.') ? '.' : ''}`,
+          `- CCCD: ${cccd}${cccd && !cccd.endsWith('.') ? '.' : ''}`,
+          `- ĐĂNG KÝ MỞ TRỤC LÚC: ${openTime}${openTime && !openTime.endsWith('.') ? '.' : ''}`,
+          `- ĐỊA CHỈ THI CÔNG: ${addr}`
+        ].join('\n');
+      }
+
+      // Kiểm tra bắt buộc nhập đúng 2 ký tự số cho Tầng và Phòng
+      function validateRegisterAddress(showAlert = true) {
+        const floorInput = $('regFloor');
+        const roomInput = $('regRoom');
+        const floorErr = $('regFloorError');
+        const roomErr = $('regRoomError');
+        let ok = true;
+
+        if (floorInput) {
+          const validFloor = /^\d{2}$/.test(floorInput.value.trim());
+          floorInput.classList.toggle('border-rose-500', !validFloor);
+          if (floorErr) floorErr.classList.toggle('hidden', validFloor);
+          if (!validFloor && ok) {
+            ok = false;
+            if (showAlert) {
+              floorInput.focus();
+              showToast('Tầng bắt buộc nhập đúng 2 ký tự số (VD: 05).');
+            }
+          }
+        }
+
+        if (roomInput) {
+          const validRoom = /^\d{2}$/.test(roomInput.value.trim());
+          roomInput.classList.toggle('border-rose-500', !validRoom);
+          if (roomErr) roomErr.classList.toggle('hidden', validRoom);
+          if (!validRoom && ok) {
+            ok = false;
+            if (showAlert) {
+              roomInput.focus();
+              showToast('Phòng bắt buộc nhập đúng 2 ký tự số (VD: 12).');
+            }
+          }
+        }
+
+        return ok;
+      }
+
+      function getActiveText() {
+        return activeTab === 'register' ? buildRegisterText() : buildReportText(getFormData());
+      }
+
+      function updatePreviews() {
+        const reportEl = $('report-preview');
+        const regEl = $('register-preview');
+        if (reportEl) reportEl.textContent = buildReportText(getFormData());
+        if (regEl) regEl.textContent = buildRegisterText();
+      }
+
+      function switchTab(tab) {
+        activeTab = tab === 'register' ? 'register' : 'form';
+        const isReg = activeTab === 'register';
+
+        $('tab-form')?.setAttribute('aria-selected', String(!isReg));
+        $('tab-register')?.setAttribute('aria-selected', String(isReg));
+        $('view-form')?.classList.toggle('hidden', isReg);
+        $('view-register')?.classList.toggle('hidden', !isReg);
+        $('report-preview')?.classList.toggle('hidden', isReg);
+        $('register-preview')?.classList.toggle('hidden', !isReg);
+
+        const badge = $('preview-badge');
+        if (badge) badge.textContent = isReg ? 'Đăng ký thi công' : 'Báo cáo';
+      }
+
+      function openManualCopyModal(text) {
+        const modal = $('copy-modal');
+        const ta = $('manual-copy-textarea');
+        if (!modal || !ta) return;
+        ta.value = text;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        ta.focus();
+        ta.select();
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            showToast('Đã sao chép nội dung.');
+            return true;
+          }
+        } catch (_) {}
+
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            showToast('Đã sao chép nội dung.');
+            return true;
+          }
+        } catch (_) {}
+
+        openManualCopyModal(text);
+        return false;
+      }
+
+      function loadHistory() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveHistoryItem(type, text, title) {
+        try {
+          const list = loadHistory();
+          list.unshift({
+            id: Date.now(),
+            type,
+            title: title || (type === 'register' ? 'Đăng ký thi công' : 'Báo cáo'),
+            text,
+            time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' })
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 15)));
+          renderHistory();
+        } catch (_) {}
+      }
+
+      function renderHistory() {
+        const container = $('history-list');
+        if (!container) return;
+        const list = loadHistory();
+        if (!list.length) {
+          container.innerHTML = '<p class="text-xs text-slate-500">Chưa có lịch sử nào.</p>';
+          return;
+        }
+        container.innerHTML = list.map((item) => `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-950 border border-slate-800 px-3 py-2">
+            <div class="min-w-0">
+              <p class="text-xs font-medium text-slate-200 truncate">${item.title}</p>
+              <p class="text-[11px] text-slate-500">${item.time}</p>
+            </div>
+            <button type="button" data-copy-id="${item.id}" class="history-copy shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-orange-300">
+              Copy
+            </button>
+          </div>
+        `).join('');
+      }
+
+      function fillSampleData() {
+        $('clsInYear').value = '2';
+        $('contactPhone').value = '0901234567';
+        $('houseModel').value = 'Nhà 2 tầng';
+        $('houseModelOther').value = '';
+        $('deviceModel').value = 'AX3000CV2+ONT';
+        $('deviceModelOther').value = '';
+        $('faultCause').value = 'Suy hao quang cao trên tuyến';
+        $('faultCauseOther').value = '';
+        $('remedyPlan').value = 'Hàn nối lại mối rớt, vệ sinh đầu APC và đo kiểm suy hao.';
+        $('myBaoTool').value = 'Không đạt';
+        $('totalDevicesUsed').value = '10';
+        $('buyMoreMdAp').value = 'Không';
+        $('agreeBuyMoreMdAp').value = 'Không';
+        $('techActiveApSe').value = 'Không';
+        toggleConditionalInputs(false);
+        updatePreviews();
+        syncAllCustomSelects();
+        showToast('Đã điền dữ liệu mẫu.');
+      }
+
+      function resetForm() {
+        [
+          'clsInYear', 'contactPhone', 'houseModel', 'houseModelOther',
+          'deviceModel', 'deviceModelOther', 'faultCause', 'faultCauseOther',
+          'remedyPlan'
+        ].forEach((id) => {
+          const el = $(id);
+          if (el) el.value = '';
+        });
+        $('myBaoTool').value = '';
+        $('totalDevicesUsed').value = '';
+        $('buyMoreMdAp').value = 'Không';
+        $('agreeBuyMoreMdAp').value = 'Không';
+        $('techActiveApSe').value = 'Không';
+        toggleConditionalInputs(false);
+        updatePreviews();
+        syncAllCustomSelects();
+        showToast('Đã xóa trắng biểu mẫu.');
+      }
+
+      // Khởi tạo giao diện dropdown tùy chỉnh cho tất cả <select>
+      const customSelectSyncFns = [];
+
+      function closeAllCustomSelects(exceptWrap = null) {
+        document.querySelectorAll('.custom-select-wrapper').forEach((wrap) => {
+          if (wrap === exceptWrap) return;
+          wrap.querySelector('.custom-select-trigger')?.setAttribute('aria-expanded', 'false');
+          wrap.querySelector('.custom-select-menu')?.classList.add('hidden');
+        });
+      }
+
+      function syncAllCustomSelects() {
+        customSelectSyncFns.forEach((fn) => fn());
+      }
+
+      function enhanceSelectElement(selectEl) {
+        if (!selectEl || selectEl.dataset.customized === 'true') return;
+        selectEl.dataset.customized = 'true';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'custom-select-wrapper';
+        selectEl.parentNode.insertBefore(wrap, selectEl);
+        wrap.appendChild(selectEl);
+        selectEl.classList.add('custom-select-native');
+        selectEl.setAttribute('tabindex', '-1');
+        selectEl.setAttribute('aria-hidden', 'true');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'custom-select-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'truncate';
+
+        const chevron = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        chevron.setAttribute('viewBox', '0 0 20 20');
+        chevron.setAttribute('fill', 'currentColor');
+        chevron.setAttribute('class', 'custom-select-chevron');
+        chevron.innerHTML = '<path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />';
+
+        trigger.appendChild(labelSpan);
+        trigger.appendChild(chevron);
+
+        const menu = document.createElement('div');
+        menu.className = 'custom-select-menu hidden';
+        menu.setAttribute('role', 'listbox');
+
+        wrap.appendChild(trigger);
+        wrap.appendChild(menu);
+
+        function renderOptions() {
+          const currentVal = selectEl.value;
+          const selectedOpt = selectEl.options[selectEl.selectedIndex];
+          const text = selectedOpt ? selectedOpt.textContent : '';
+          labelSpan.textContent = text;
+          trigger.classList.toggle('is-placeholder', currentVal === '');
+
+          menu.innerHTML = '';
+          Array.from(selectEl.options).forEach((opt) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('role', 'option');
+            const isSelected = opt.value === currentVal;
+            btn.setAttribute('aria-selected', String(isSelected));
+            btn.className = 'custom-select-option'
+              + (isSelected ? ' is-selected' : '')
+              + (opt.value === '' ? ' is-placeholder-opt' : '');
+
+            const txt = document.createElement('span');
+            txt.className = 'truncate';
+            txt.textContent = opt.textContent;
+            btn.appendChild(txt);
+
+            if (isSelected && opt.value !== '') {
+              const check = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              check.setAttribute('viewBox', '0 0 20 20');
+              check.setAttribute('fill', 'currentColor');
+              check.setAttribute('class', 'custom-select-check');
+              check.innerHTML = '<path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />';
+              btn.appendChild(check);
+            }
+
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              selectEl.value = opt.value;
+              selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+              renderOptions();
+              closeAllCustomSelects();
+            });
+
+            menu.appendChild(btn);
+          });
+        }
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = menu.classList.contains('hidden');
+          closeAllCustomSelects(wrap);
+          menu.classList.toggle('hidden', !willOpen);
+          trigger.setAttribute('aria-expanded', String(willOpen));
+          if (willOpen) renderOptions();
+        });
+
+        selectEl.addEventListener('change', renderOptions);
+        customSelectSyncFns.push(renderOptions);
+        renderOptions();
+      }
+
+      document.addEventListener('click', () => closeAllCustomSelects());
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllCustomSelects();
+      });
+
+      document.querySelectorAll('select').forEach(enhanceSelectElement);
+
+      $('totalDevicesUsed')?.addEventListener('change', updatePreviews);
+
+      // Chuyển tab
+      $('tab-form')?.addEventListener('click', () => switchTab('form'));
+      $('tab-register')?.addEventListener('click', () => switchTab('register'));
+
+      // Theo dõi thay đổi trên các trường nhập liệu để cập nhật xem trước ngay lập tức
+      const watchedIds = [
+        'clsInYear', 'contactPhone', 'houseModel', 'houseModelOther',
+        'deviceModel', 'deviceModelOther', 'totalDevicesUsed',
+        'faultCause', 'faultCauseOther', 'remedyPlan',
+        'myBaoTool', 'buyMoreMdAp', 'agreeBuyMoreMdAp', 'techActiveApSe',
+        'regFpt', 'regCccd', 'regOpenAxisTime', 'regTower', 'regFloor', 'regRoom'
+      ];
+      watchedIds.forEach((id) => {
+        const el = $(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          if (id === 'deviceModelOther') validateDeviceOtherInput(false);
+          if (id === 'regFloor' || id === 'regRoom') {
+            el.value = el.value.replace(/\D/g, '').slice(0, 2);
+            validateRegisterAddress(false);
+          }
+          updatePreviews();
+        });
+        el.addEventListener('change', () => {
+          if (id === 'houseModel' || id === 'deviceModel' || id === 'faultCause') {
+            toggleConditionalInputs(id === 'deviceModel');
+          }
+          if (id === 'faultCause') {
+            const logic = FAULT_LOGIC_MAP[el.value];
+            const remedyEl = $('remedyPlan');
+            if (logic && remedyEl) {
+              remedyEl.value = logic.remedy;
+              showToast('Đã gợi ý phương án xử lý theo nguyên nhân lỗi.');
+            }
+          }
+          updatePreviews();
+        });
+      });
+
+      // Nút Áp dụng gợi ý (chỉ điền Phương án xử lý)
+      $('btn-apply-fault-logic')?.addEventListener('click', () => {
+        const faultVal = $('faultCause')?.value || '';
+        const logic = FAULT_LOGIC_MAP[faultVal];
+        if (!logic) return;
+        const remedyEl = $('remedyPlan');
+        if (remedyEl) {
+          remedyEl.value = logic.remedy;
+          remedyEl.focus();
+        }
+        updatePreviews();
+        showToast('Đã áp dụng gợi ý phương án xử lý.');
+      });
+
+      // Nút Áp dụng cả TOOL/MD-AP
+      $('btn-apply-logic-all')?.addEventListener('click', () => {
+        const faultVal = $('faultCause')?.value || '';
+        const logic = FAULT_LOGIC_MAP[faultVal];
+        if (!logic) return;
+        if ($('remedyPlan')) $('remedyPlan').value = logic.remedy;
+        if ($('myBaoTool')) $('myBaoTool').value = logic.myBaoTool;
+        if ($('buyMoreMdAp')) $('buyMoreMdAp').value = logic.buyMoreMdAp;
+        if ($('techActiveApSe')) $('techActiveApSe').value = logic.techActiveApSe;
+        syncAllCustomSelects();
+        updatePreviews();
+        showToast('Đã áp dụng gợi ý phương án xử lý, TOOL & MD/AP.');
+      });
+
+      // Các nút điền nhanh phương án xử lý
+      document.querySelectorAll('.quick-remedy').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-quick-remedy') || '';
+          if ($('remedyPlan')) $('remedyPlan').value = text;
+          updatePreviews();
+          showToast('Đã điền nhanh phương án xử lý.');
+        });
+      });
+
+      // Điền mẫu & xóa trắng
+      $('btn-fill-sample')?.addEventListener('click', fillSampleData);
+      $('btn-reset-form')?.addEventListener('click', resetForm);
+
+      // Lấy thời gian hiện tại cho mục Đăng ký mở trục lúc
+      $('btn-set-now')?.addEventListener('click', () => {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const formatted = `${pad(now.getHours())}:${pad(now.getMinutes())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+        const input = $('regOpenAxisTime');
+        if (input) {
+          input.value = formatted;
+          input.focus();
+        }
+        updatePreviews();
+        showToast('Đã lấy thời gian hiện tại.');
+      });
+
+      // Nút Sao chép nội dung & lưu lịch sử
+      $('btn-copy')?.addEventListener('click', async () => {
+        if (activeTab === 'form' && !validateDeviceOtherInput(true)) return;
+        if (activeTab === 'register' && !validateRegisterAddress(true)) return;
+        const text = getActiveText();
+        const ok = await copyText(text);
+        if (ok) {
+          const title = activeTab === 'register'
+            ? ($('regFpt')?.value.trim() || 'Đăng ký thi công')
+            : ($('contactPhone')?.value.trim() || 'Báo cáo sự cố');
+          saveHistoryItem(activeTab, text, title);
+        }
+      });
+
+      $('btn-share')?.addEventListener('click', async () => {
+        if (activeTab === 'form' && !validateDeviceOtherInput(true)) return;
+        if (activeTab === 'register' && !validateRegisterAddress(true)) return;
+        const text = getActiveText();
+        if (navigator.share) {
+          try {
+            await navigator.share({ text });
+            return;
+          } catch (_) {}
+        }
+        await copyText(text);
+      });
+
+      $('btn-download')?.addEventListener('click', () => {
+        if (activeTab === 'form' && !validateDeviceOtherInput(true)) return;
+        if (activeTab === 'register' && !validateRegisterAddress(true)) return;
+        const text = getActiveText();
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = activeTab === 'register' ? 'dang-ky-thi-cong.txt' : 'bao-cao-su-co.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file .TXT.');
+      });
+
+      // Lịch sử & modal copy thủ công
+      $('history-list')?.addEventListener('click', (e) => {
+        const btn = e.target.closest('.history-copy');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-copy-id'));
+        const item = loadHistory().find((x) => x.id === id);
+        if (item) copyText(item.text);
+      });
+
+      $('btn-clear-history')?.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        renderHistory();
+        showToast('Đã xóa lịch sử.');
+      });
+
+      $('close-copy-modal')?.addEventListener('click', () => {
+        const modal = $('copy-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      });
+
+      // Khởi tạo
+      toggleConditionalInputs(false);
+      updatePreviews();
+      renderHistory();
+      syncAllCustomSelects();
+    })();
+  </script>
+</body>
+</html>
